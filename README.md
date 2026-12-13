@@ -1,13 +1,13 @@
 # AstroConnect 2026
 
-English-language website for the **Beijing Joint Astrophysics Postdoc Forum**, 14–15 December 2026, hosted at KIAA, Peking University, and the Department of Astronomy, Tsinghua University.
+English-language website for the **Beijing Joint Astrophysics Postdoc Forum**, 14–15 December 2026, at KIAA, Peking University, and the Center for Faculty Development, Tsinghua University.
 
 This repository now contains the 2026 website. The local folder and existing GitHub repository retain the name `post-doc-forum-2025` to preserve the repository history.
 
 ## Website
 
 - Conference overview, scientific scope, programme, venues and committee contacts.
-- Approximately 20 research talks (12-minute presentation + 3-minute Q&A) and 25 posters with 1-minute flash talks.
+- The final two-day timetable is in `src/lib/programme.ts`, with the matching PDF in `public/AstroConnect2026_Final_Program.pdf`.
 - Attendance limited to 50 participants, no registration fee, lunch and first-day dinner provided.
 - Open Registration to register or submit an abstract on Tencent Docs. The button and the supplied QR code lead to the same external form.
 - The form owner manages new responses in Tencent Docs. Both former on-site submission endpoints return HTTP 410.
@@ -35,7 +35,7 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for the Node deployment. The shareable HTML e
 ## Editing content
 
 - `messages/en.json`: interface copy.
-- `src/lib/forum.ts`: meeting dates, deadline dates, programme estimates, attendance limit and upload limits.
+- `src/lib/forum.ts`: meeting dates, deadline dates, attendance limit and upload limits.
 - `src/lib/committees.ts`: names, affiliations and member emails. `soc` maps to Advisory Committee; `loc` maps to Organizing Committee. Empty email fields show “To be announced”.
 - `src/lib/hero.ts`: cover-image selection and attribution. [ASSETS.md](ASSETS.md) records the image sources.
 

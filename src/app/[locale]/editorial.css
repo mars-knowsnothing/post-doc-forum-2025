@@ -81,7 +81,6 @@
 .format-numbers strong { color: var(--conference-blue); font-variant-numeric: tabular-nums; }
 .conference-info-panel:first-child { background: var(--conference-wash); border-color: transparent; }
 .conference-info-panel dt { font-size: .9375rem; color: var(--supporting-ink); }
-.programme-sessions .card { border-top: 3px solid #4b7f93; }
 .registration-page { padding-block: clamp(2.75rem, 6vw, 5rem) clamp(3rem, 8vw, 7rem); }
 .registration-heading { margin-bottom: 2rem; }
 .event-dateline { color: #315c70; font-weight: 600; font-size: .92rem; }

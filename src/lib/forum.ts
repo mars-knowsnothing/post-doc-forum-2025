@@ -5,7 +5,7 @@ export const forum = {
   programmeAnnouncement: '2026-12-07',
   // Meeting dates/venues follow Announcement/AstroConnect_2026.pptx.
   meetingStart: '2026-12-14', meetingEnd: '2026-12-15',
-  approximateTalks: 20, approximatePosters: 25, participantLimit: 50,
+  participantLimit: 50,
   timeZone: 'Asia/Shanghai', abstractMaxWords: 150,
   passportPhotoMaxBytes: 5 * 1024 * 1024
 } as const;

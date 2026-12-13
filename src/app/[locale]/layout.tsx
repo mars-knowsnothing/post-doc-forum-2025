@@ -1,5 +1,6 @@
 import './globals.css';
 import './editorial.css';
+import './programme.css';
 import {NextIntlClientProvider, hasLocale} from 'next-intl';
 import {getMessages, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';

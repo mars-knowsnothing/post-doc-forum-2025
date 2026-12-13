@@ -23,7 +23,7 @@ export default async function Home({params}: {params: Promise<{locale:string}>})
           <p>{t('heroVenue')}</p>
         </div>
         <div className="button-row">
-          <Link className="button button-light" href={`/${locale}/registration`}>{c('register')}</Link>
+          <Link className="button button-light" href={`/${locale}/program`}>{c('learn')}</Link>
         </div>
       </div>
       <div className="container hero-credit">
@@ -48,15 +48,14 @@ export default async function Home({params}: {params: Promise<{locale:string}>})
         <section id="conference-format" className="overview-section" aria-labelledby="format-heading">
           <h2 id="format-heading">{t('formatTitle')}</h2>
 
-          <div className="format-numbers">
-            <div><span>{t('approximately')}</span><strong>{forum.approximateTalks}</strong><h3>{t('talksTitle')}</h3><p>{t('talksText')}</p></div>
-            <div><span>{t('approximately')}</span><strong>{forum.approximatePosters}</strong><h3>{t('postersTitle')}</h3><p>{t('postersText')}</p></div>
+          <div className="format-details">
+            <div><h3>{t('talksTitle')}</h3><p>{t('talksText')}</p></div>
+            <div><h3>{t('postersTitle')}</h3><p>{t('postersText')}</p></div>
           </div>
           <div className="format-details">
             <div><h3>{t('breaksTitle')}</h3><p>{t('breaksText')}</p></div>
             <div><h3>{t('discussionsTitle')}</h3><p>{t('discussionsText')}</p></div>
           </div>
-          <p className="format-note">{t('formatNote', {announcementDate: deadlineLabel(forum.programmeAnnouncement)})}</p>
           <Link className="text-link" href={`/${locale}/program`}>{c('learn')} →</Link>
         </section>
       </div>
@@ -72,7 +71,6 @@ export default async function Home({params}: {params: Promise<{locale:string}>})
             <div><dt>{t('feeLabel')}</dt><dd>{t('fee')}</dd></div>
             <div><dt>{t('mealsLabel')}</dt><dd>{t('meals')}</dd></div>
           </dl>
-          <p className="sidebar-note">{t('venueNote')}</p>
           <Link className="text-link" href={`/${locale}/venue`}>{t('venueLink')} →</Link>
         </section>
         <section className="conference-info-panel">
@@ -83,8 +81,6 @@ export default async function Home({params}: {params: Promise<{locale:string}>})
             <dt>{t('programmeAnnouncement')}</dt><dd><time dateTime={forum.programmeAnnouncement}>{deadlineLabel(forum.programmeAnnouncement)}</time></dd>
           </dl>
           <p className="sidebar-note">{t('deadlineTime')}</p>
-          <p className="sidebar-note">{t('registrationHelp')}</p>
-          <Link className="button" href={`/${locale}/registration`}>{c('register')}</Link>
         </section>
       </aside>
     </div>

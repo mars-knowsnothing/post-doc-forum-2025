@@ -1,0 +1,168 @@
+/* One chronological table per day. Date links also work in the single-file copy. */
+.programme-page {
+  padding-block: clamp(2.25rem, 5vw, 4rem) 4.5rem;
+  color: var(--conference-ink);
+}
+.programme-page, .schedule-day { scroll-margin-top: 7.5rem; }
+.programme-header, .schedule-day-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.programme-header h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: -.04em;
+  margin-bottom: .5rem;
+}
+.programme-header p, .schedule-day-heading p {
+  color: var(--supporting-ink);
+  margin: 0;
+  line-height: 1.45;
+}
+.programme-header .button { color: var(--conference-blue); }
+.programme-days {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2rem;
+  margin-block: 1.25rem 2rem;
+}
+.programme-days a, .schedule-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--conference-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  text-decoration-color: #8eabc7;
+}
+.programme-days a:hover, .schedule-return:hover { text-decoration-color: currentColor; }
+.schedule-day + .schedule-day { margin-top: 3rem; }
+.schedule-day-heading {
+  align-items: baseline;
+  gap: .5rem 1.5rem;
+  padding-bottom: 1rem;
+}
+.schedule-day-heading h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -.035em;
+  margin: 0;
+}
+.schedule-day-heading p { font-weight: 600; color: #265b63; }
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 1.075rem;
+  line-height: 1.4;
+  background: white;
+}
+.schedule-table thead th {
+  padding: .7rem 1.2rem;
+  background: #163653;
+  color: #fff;
+  font-weight: 600;
+  font-size: .9625rem;
+}
+.schedule-table thead th:first-child { width: 9.75rem; border-radius: .55rem 0 0 0; }
+.schedule-table thead th:last-child { width: 23%; border-radius: 0 .55rem 0 0; }
+.schedule-table td {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid #dfe7eb;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.schedule-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  color: #344d63;
+  white-space: nowrap;
+}
+.schedule-session th {
+  padding: .85rem 1.2rem;
+  color: #164975;
+  background: #e6eff9;
+  font-weight: 650;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.schedule-presentation { display: flex; gap: .8rem; }
+.schedule-code {
+  color: var(--conference-blue);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 2rem;
+}
+.schedule-presenter { font-weight: 600; color: #24445f; }
+.schedule-table [data-kind="break"] td { background: #edf5f2; color: #21564e; font-weight: 600; }
+.schedule-table [data-kind="discussion"] .schedule-title { font-weight: 600; }
+.schedule-return { margin-top: .65rem; font-size: 1rem; }
+@media screen and (max-width: 760px) {
+  .programme-header { gap: .9rem; }
+  .programme-days { margin-block: 1rem 1.6rem; gap: 0 1.25rem; }
+  .schedule-day + .schedule-day { margin-top: 2rem; }
+  .schedule-table, .schedule-table tbody { display: block; }
+  .schedule-table { border-top: 2px solid #163653; font-size: 1rem; }
+  .schedule-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .schedule-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem .875rem;
+    gap: .32rem;
+    border-bottom: 1px solid var(--conference-rule);
+  }
+  .schedule-table .schedule-session { padding: 0; border-bottom: none; }
+  .schedule-session th { padding: .8rem .875rem; font-size: 1.05rem; }
+  .schedule-table td { padding: 0; border: 0; }
+  .schedule-time { font-size: .95rem; font-weight: 650; color: #305d87; }
+  .schedule-presentation { display: block; }
+  .schedule-code { margin-right: .55rem; }
+  .schedule-table [data-kind="break"] { background: #edf5f2; }
+  .schedule-title { text-wrap: pretty; }
+  .schedule-presenter { font-size: 1rem; color: #31546d; }
+}
+.schedule-print-heading { display: none; }
+@media print {
+  body, #main { background: white; }
+  .skip-link, .site-header, .footer, .programme-days, .programme-header, .schedule-return { display: none; }
+  .programme-page { padding: 0; width: 100%; print-color-adjust: exact; }
+  .schedule-print-heading {
+    display: block;
+    font-size: 10pt;
+    font-weight: 600;
+    color: #265b63;
+    margin: 0 0 5pt;
+  }
+  .schedule-day-heading { display: block; padding-bottom: 10pt; }
+  .schedule-day-heading h2 { font-size: 18pt; }
+  .schedule-day-heading p { font-size: 11pt; margin-top: 2pt; }
+  .schedule-table { font-size: 10pt; line-height: 1.22; }
+  .schedule-table thead th, .schedule-table td { padding: 5.5pt 6pt; }
+  .schedule-table thead th { font-size: 9.5pt; border-radius: 0; }
+  .schedule-table thead th:first-child { width: 67pt; }
+  .schedule-table thead th:last-child { width: 118pt; }
+  .schedule-session th { font-size: 10pt; padding: 5.5pt 6pt; }
+  .schedule-presentation { gap: 4pt; }
+  .schedule-code { flex-basis: 18pt; }
+  .schedule-table tr { break-inside: avoid; }
+  .schedule-session, .schedule-day-heading { break-after: avoid; }
+  .schedule-day + .schedule-day { break-before: page; margin: 0; }
+  .schedule-day::after {
+    display: block;
+    content: 'All times are in Beijing time (UTC+8).';
+    margin-top: 8pt;
+    color: #435a70;
+    font-size: 9pt;
+  }
+}
